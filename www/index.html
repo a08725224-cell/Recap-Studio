@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#070b14" />
+<meta name="color-scheme" content="dark light" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Recap MM AI" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="application-name" content="Recap MM AI" />
+<meta name="description" content="Recap MM AI — Myanmar Auto Video Recap Studio. Powered by Htang Bue." />
+<meta name="format-detection" content="telephone=no" />
+<title>Recap MM AI — Powered by Htang Bue</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════ AUTH ══════════ -->
+<div id="authScreen" class="auth">
+  <div class="auth-glow"></div>
+  <div class="auth-inner">
+    <div class="brand">
+      <div class="brand-logo">RM</div>
+      <h1>Recap MM AI</h1>
+      <p class="brand-sub">Auto Video Recap Studio</p>
+      <span class="powered">⚡ Powered by Htang Bue</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active" autocomplete="on">
+        <div class="field">
+          <span class="field-ico">✉</span>
+          <input type="text" id="loginEmail" placeholder="Email or username" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <span class="field-ico">🔒</span>
+          <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" required />
+          <button type="button" class="eye" data-eye="loginPass">👁</button>
+        </div>
+        <div class="auth-row">
+          <label class="check"><input type="checkbox" id="remember" checked /><span>Remember me</span></label>
+          <button type="button" class="link" id="forgotBtn">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn primary block"><span>Sign in</span></button>
+        <p class="auth-foot">I have already an account. <button type="button" class="link" data-tab="register">Register</button></p>
+      </form>
+
+      <form id="registerForm" class="auth-form">
+        <div class="field"><span class="field-ico">👤</span><input type="text" id="regName" placeholder="Your name" required /></div>
+        <div class="field"><span class="field-ico">✉</span><input type="email" id="regEmail" placeholder="Email" required /></div>
+        <div class="field"><span class="field-ico">🔒</span><input type="password" id="regPass" placeholder="Password (min 4)" required /><button type="button" class="eye" data-eye="regPass">👁</button></div>
+        <div class="field"><span class="field-ico">🔐</span><input type="password" id="regPass2" placeholder="Confirm password" required /></div>
+        <button type="submit" class="btn primary block"><span>Create account</span></button>
+        <p class="auth-foot">I have already an account. <button type="button" class="link" data-tab="login">Log in</button></p>
+      </form>
+    </div>
+    <p class="auth-copy">© 2025 Recap MM AI · Htang Bue</p>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="logo-sm">RM</span>
+      <div><strong>Recap MM AI</strong><small>Powered by Htang Bue</small></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" title="Theme">🌙</button>
+      <button class="icon-btn" id="menuBtn" title="Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="views">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="card upload-card" id="uploadCard">
+        <input type="file" id="fileInput" accept="video/*" hidden />
+        <div class="upload-inner" id="uploadDrop">
+          <div class="upload-ico">🎬</div>
+          <h3>ဗီဒီယို တင်ရန် နှိပ်ပါ</h3>
+          <p>MP4 · MOV · WebM · MKV — ရွေးပြီးတာနဲ့ Auto Recap လုပ်ပေးမည်</p>
+          <button class="btn ghost" id="pickBtn">Choose Video</button>
+        </div>
+      </div>
+
+      <div class="card src-card hidden" id="srcCard">
+        <div class="src-row">
+          <div class="src-thumb">🎞</div>
+          <div class="src-meta"><strong id="srcName">—</strong><span id="srcInfo">—</span></div>
+          <button class="icon-btn danger" id="srcRemove">✕</button>
+        </div>
+      </div>
+
+      <!-- AUTO STATUS -->
+      <div class="card auto-card hidden" id="autoCard">
+        <div class="auto-head">
+          <span class="auto-dot"></span>
+          <strong id="autoTitle">Auto Recap လုပ်နေသည်...</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+        <p class="progress-text" id="progressText">ပြင်ဆင်နေသည်...</p>
+      </div>
+
+      <!-- RESULT -->
+      <div class="card result-card hidden" id="resultCard">
+        <h4 class="card-title">✅ Recap Ready</h4>
+        <video id="resultVideo" controls playsinline></video>
+        <div class="result-actions">
+          <button class="btn primary" id="downloadBtn">⬇ Download</button>
+          <button class="btn ghost" id="shareBtn">📤 Share</button>
+          <button class="btn ghost" id="newBtn">➕ New</button>
+        </div>
+      </div>
+
+      <!-- ADVANCED (collapsible) -->
+      <details class="adv-box" id="advBox">
+        <summary>⚙️ Advanced Options</summary>
+        <div class="card options-card">
+          <div class="opt-group">
+            <label>Ratio</label>
+            <div class="chips" id="ratioChips">
+              <button class="chip active" data-ratio="9:16">9:16</button>
+              <button class="chip" data-ratio="16:9">16:9</button>
+              <button class="chip" data-ratio="1:1">1:1</button>
+              <button class="chip" data-ratio="4:5">4:5</button>
+              <button class="chip" data-ratio="4:3">4:3</button>
+              <button class="chip" data-ratio="21:9">21:9</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <label>Resolution</label>
+            <div class="chips" id="resChips">
+              <button class="chip" data-res="480p">480p</button>
+              <button class="chip active" data-res="720p">720p</button>
+              <button class="chip" data-res="1080p">1080p</button>
+              <button class="chip" data-res="2K">2K</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <label>Filter</label>
+            <div class="chips" id="filterChips">
+              <button class="chip active" data-filter="none">None</button>
+              <button class="chip" data-filter="vivid">Vivid</button>
+              <button class="chip" data-filter="warm">Warm</button>
+              <button class="chip" data-filter="cool">Cool</button>
+              <button class="chip" data-filter="mono">Mono</button>
+              <button class="chip" data-filter="cinema">Cinema</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <label>Duration</label>
+            <input type="range" id="durationRange" min="5" max="120" value="30" step="5" />
+            <span class="range-val" id="durationVal">30s</span>
+          </div>
+          <div class="opt-group">
+            <label>Speed</label>
+            <input type="range" id="speedRange" min="0.5" max="2" value="1" step="0.25" />
+            <span class="range-val" id="speedVal">1x</span>
+          </div>
+          <div class="opt-group">
+            <label>Voice</label>
+            <div class="chips" id="voiceChips">
+              <button class="chip active" data-voice="thiha">သီဟ</button>
+              <button class="chip" data-voice="shwephyu">ရွှေဖြူ</button>
+              <button class="chip" data-voice="kyawzaw">ကျော်ဇော</button>
+              <button class="chip" data-voice="nanda">နန္ဒာ</button>
+            </div>
+            <label class="toggle-row"><input type="checkbox" id="voiceToggle" checked /><span>Enable voice</span></label>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="view-projects" class="view">
+      <h3 class="view-title">📁 Projects</h3>
+      <div id="projectsList" class="projects-list"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view">
+      <h3 class="view-title">👤 Profile</h3>
+      <div class="card profile-card">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <strong id="profileName">—</strong>
+        <span id="profileEmail">—</span>
+      </div>
+      <button class="btn ghost block" id="logoutBtn">Log out</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home"><span>🏠</span><small>Home</small></button>
+    <button class="nav-btn" data-view="projects"><span>📁</span><small>Projects</small></button>
+    <button class="nav-btn" data-view="profile"><span>👤</span><small>Profile</small></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
