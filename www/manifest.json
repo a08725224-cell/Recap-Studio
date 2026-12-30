@@ -1,0 +1,16 @@
+{
+  "name": "Recap MM AI",
+  "short_name": "Recap MM AI",
+  "description": "Auto Video Recap Studio — Powered by Htang Bue",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#4c7dff",
+  "lang": "my",
+  "dir": "ltr",
+  "categories": ["video", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "icons": []
+}
