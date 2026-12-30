@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Recap MM AI</string>
+    <string name="title_activity_main">Recap MM AI</string>
+    <string name="package_name">com.htangbue.recapmmai</string>
+    <string name="custom_url_scheme">com.htangbue.recapmmai</string>
+</resources>
